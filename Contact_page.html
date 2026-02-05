@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najm Ali | Contact</title>
+    <style>
+        :root {
+            --normal: white;
+            --darker: rgb(231, 231, 231);
+            --accent: #1a73e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            overflow-x: hidden;
+        }
+
+        nav {
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .NavContainer {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .Brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: default;
+            background: linear-gradient(90deg, var(--accent), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .Brand:hover {
+            transform: scale(1.1);
+        }
+
+         .LogoIcon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            animation: gradientRotate 6s ease infinite;
+        }
+
+        .LogoIcon:hover {
+            transform: scale(1.25) rotate(15deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 -3px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gradientRotate {
+            0% {
+                background: linear-gradient(135deg, #1a73e8, #00d4ff);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #00d4ff, #1a73e8);
+            }
+
+            100% {
+                background: linear-gradient(135deg, #1a73e8, #00d4ff);
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul li a button {
+            width: 100px;
+            height: 45px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .ContBtn {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            background: var(--accent);
+            color: white;
+        }
+
+        .ContBtn:hover {
+            background: #1565c0;
+        }
+
+        .MenuToggle {
+            width: 40px;
+            height: 30px;
+            background: none;
+            border: none;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .MenuToggle span {
+            height: 4px;
+            background: black;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        nav ul li a button:hover {
+            background-color: var(--darker);
+        }
+
+        @media (max-width: 690px) {
+            .MenuToggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                width: 220px;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+                transform: translateY(-20px);
+                opacity: 0;
+                pointer-events: none;
+                transition: 0.3s ease;
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            nav ul li a button {
+                width: 100%;
+                height: 40px;
+                border-radius: 20px;
+            }
+
+            .MenuToggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(7px, 7px);
+            }
+
+            .MenuToggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .MenuToggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        main {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .ContactCard {
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            transform: rotateX(5deg) rotateY(-5deg);
+            transition: transform 0.1s ease, width 0.3s ease, padding 0.3s ease, max-height 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .ContactCard {
+                width: 95%;
+                padding: 30px;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 690px) {
+            .ContactCard {
+                width: 95%;
+                padding: 20px;
+                max-width: 95%;
+                max-height: 85vh;
+                transform: none;
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--accent), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .FormGroup {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .FormGroup label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .FormGroup input,
+        .FormGroup textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .SubmitBtn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .SubmitBtn:hover {
+            background: #1565c0;
+        }
+
+        .LoaderOverlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .LoaderOverlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .Spinner {
+            width: 45px;
+            height: 45px;
+            border: 4px solid #ccc;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .WhatsAppFloat {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .WhatsAppFloat svg {
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="NavContainer">
+            <div class="Brand">
+                <div class="LogoIcon">NA</div>
+                Najm Ali
+            </div>
+
+            <button class="MenuToggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="navMenu">
+                <li><a href="Home_page.html"><button>Home</button></a></li>
+                <li><a href="About_me.html"><button>About me</button></a></li>
+                <li><a href="Project_page.html"><button>Projects</button></a></li>
+                <li><a href="Contact_page.html"><button class="ContBtn">Contact</button></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="ContactCard" id="contactCard">
+            <h1>Contact me</h1>
+            <p>Send me a message and I’ll respond soon.</p>
+            <form id="contactForm" action="https://formsubmit.co/najm82189@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New Portfolio Message">
+                <input type="hidden" name="_captcha" value="false">
+                <div class="FormGroup">
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="FormGroup">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="FormGroup">
+                    <label>Message</label>
+                    <textarea name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="SubmitBtn">Send Message</button>
+            </form>
+            <div class="LoaderOverlay" id="loader">
+                <div class="Spinner"></div>
+                <p>Sending message...</p>
+            </div>
+        </div>
+    </main>
+
+    <a class="WhatsAppFloat" href="https://wa.me/923349926393" target="_blank">
+        <svg viewBox="0 0 32 32">
+            <path fill="white"
+                d="M16 3C9.4 3 4 8.3 4 15c0 2.6.8 5 2.3 6.9L4 29l7.2-2.3c1.4.7 3 .3 4.8.3 6.6 0 12-5.4 12-12S22.6 3 16 3z" />
+        </svg>
+    </a>
+
+    <script>
+        const card = document.getElementById("contactCard");
+        card.addEventListener("mousemove", e => {
+            if (window.innerWidth > 768) {
+                const r = card.getBoundingClientRect();
+                const x = e.clientX - r.left;
+                const y = e.clientY - r.top;
+                card.style.transform = `rotateX(${-(y - r.height / 2) / 20}deg) rotateY(${(x - r.width / 2) / 20}deg)`;
+            }
+        });
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "rotateX(5deg) rotateY(-5deg)";
+        });
+
+        const form = document.getElementById("contactForm");
+        const loader = document.getElementById("loader");
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            loader.classList.add("active");
+            fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: { "Accept": "application/json" }
+            }).then(() => {
+                setTimeout(() => { window.location.href = "thanks.html" }, 1200);
+            }).catch(() => {
+                loader.classList.remove("active");
+                alert("Error sending message");
+            });
+        });
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+        menuToggle.addEventListener("click", () => {
+            menuToggle.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                menuToggle.classList.remove("active");
+                navMenu.classList.remove("active");
+            });
+        });
+    </script>
+</body>
+
+</html>

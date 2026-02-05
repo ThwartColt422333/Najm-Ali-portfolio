@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najm Ali | Projects </title>
+    <style>
+        :root {
+            --normal: white;
+            --darker: rgb(231, 231, 231);
+            --light: rgb(176, 176, 176);
+            --accent: #1a73e8;
+            --accent-glow: rgba(26, 115, 232, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--normal);
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            background-attachment: fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        nav {
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .NavContainer {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .Brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: default;
+            background: linear-gradient(90deg, var(--accent), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .Brand:hover {
+            transform: scale(1.1);
+        }
+
+        .LogoIcon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            animation: gradientRotate 6s ease infinite;
+        }
+
+        .LogoIcon:hover {
+            transform: scale(1.25) rotate(15deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 -3px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gradientRotate {
+            0% {
+                background: linear-gradient(135deg, #1a73e8, #00d4ff);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #00d4ff, #1a73e8);
+            }
+
+            100% {
+                background: linear-gradient(135deg, #1a73e8, #00d4ff);
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul li a button {
+            width: 100px;
+            height: 45px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .ProjBtn {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            background: var(--accent);
+            color: white;
+        }
+
+        .ProjBtn:hover {
+            background: #1565c0;
+        }
+
+        .MenuToggle {
+            width: 40px;
+            height: 30px;
+            background: none;
+            border: none;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .MenuToggle span {
+            height: 4px;
+            background: black;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        nav ul li a button:hover {
+            background-color: var(--darker);
+        }
+
+        @media(max-width:690px) {
+            .MenuToggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                width: 220px;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+                transform: translateY(-20px);
+                opacity: 0;
+                pointer-events: none;
+                transition: 0.3s ease;
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            nav ul li a button {
+                width: 100%;
+                height: 40px;
+                border-radius: 20px;
+            }
+
+            .MenuToggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(7px, 7px);
+            }
+
+            .MenuToggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .MenuToggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        @keyframes eliteSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-60px) skewX(-15deg);
+                filter: blur(12px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) skewX(0);
+                filter: blur(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 20px 20px;
+        }
+
+        .P_Title {
+            animation: eliteSlideIn 1s forwards;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #1a73e8, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px;
+            perspective: 1000px;
+        }
+
+        .ProjectCard {
+            width: 320px;
+            height: 420px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            transform-style: preserve-3d;
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.1s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .ProjectImage {
+            width: 100%;
+            height: 160px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .ProjectCard h2 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .ProjectCard p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .ActionBtn {
+            position: relative;
+            width: 160px;
+            height: 45px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: color 0.4s;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: auto;
+        }
+
+        .ActionBtn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .ActionBtn:hover::before {
+            left: 0;
+        }
+
+        .ActionBtn:hover {
+            color: white;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        @media(max-width:768px) {
+            .ProjectCard {
+                width: 320px;
+                height: 420px;
+                transform: none !important;
+                cursor: pointer;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="NavContainer">
+            <div class="Brand">
+                <div class="LogoIcon">NA</div>
+                Najm Ali
+            </div>
+
+            <button class="MenuToggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="navMenu">
+                <li><a href="Home_page.html"><button class="HomeBtn">Home</button></a></li>
+                <li><a href="About_me.html"><button class="AboutBtn">About me</button></a></li>
+                <li><a href="Project_page.html"><button class="ProjBtn">Projects</button></a></li>
+                <li><a href="Contact_page.html"><button class="ContBtn">Contact</button></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="P_Title">Work Showcase</h1>
+    </header>
+
+    <main>
+        <div class="ProjectCard" id="card1">
+            <img src="amazom_clone.png" class="ProjectImage" alt="Amazon Clone Project UI">
+            <h2>Amazon Clone</h2>
+            <p>A high-performance E-commerce platform featuring a complete shopping cart and user authentication.</p>
+            <a href="amazon_clone_info.html"><button class="ActionBtn">View Details</button></a>
+        </div>
+
+        <div class="ProjectCard" id="card2">
+            <div class="ProjectImage"
+                style="background-color:#f0f0f0; border:2px dashed #ccc; display:flex; align-items:center; justify-content:center; text-transform:uppercase; font-weight:bold; color:#555;">
+                COMING SOON</div>
+            <h2>C++ Project</h2>
+            <p>An advanced system-level application focused on data structures and algorithm efficiency.</p>
+            <button class="ActionBtn">View Details</button>
+        </div>
+
+        <div class="ProjectCard" id="card3">
+            <div class="ProjectImage"
+                style="background-color:#f0f0f0; border:2px dashed #ccc; display:flex; align-items:center; justify-content:center; text-transform:uppercase; font-weight:bold; color:#555;">
+                <img src="This_one.png" alt="" style="height:100%;">
+            </div>
+            <h2>Modern Portfolio</h2>
+            <p>A creative 3D portfolio designed to showcase interactive UI/UX and high-end animations.</p>
+            <a href="Home_page.html"><button class="ActionBtn">View Details</button></a>
+        </div>
+    </main>
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+        menuToggle.addEventListener("click", () => { menuToggle.classList.toggle("active"); navMenu.classList.toggle("active"); });
+        navMenu.querySelectorAll("a").forEach(link => { link.addEventListener("click", () => { menuToggle.classList.remove("active"); navMenu.classList.remove("active"); }); });
+
+        function setupCardEffects(cardElement) {
+            let angle = 0; let isRotating = false;
+            cardElement.addEventListener('mousemove', (e) => {
+                if (window.innerWidth > 768) {
+                    const rect = cardElement.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -15;
+                    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 15;
+                    cardElement.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                }
+            });
+            cardElement.addEventListener('mouseleave', () => { if (window.innerWidth > 768) cardElement.style.transform = 'rotateX(5deg) rotateY(-5deg)'; });
+            cardElement.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    isRotating = !isRotating;
+                    if (isRotating) autoRotate();
+                }
+            });
+            function autoRotate() {
+                if (window.innerWidth <= 768 && isRotating) {
+                    angle += 0.5;
+                    const rotateX = Math.sin(angle * 0.05) * 15;
+                    const rotateY = Math.cos(angle * 0.05) * 15;
+                    cardElement.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    requestAnimationFrame(autoRotate);
+                } else if (!isRotating && window.innerWidth <= 768) {
+                    cardElement.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                }
+            }
+        }
+
+        ['card1', 'card2', 'card3'].forEach(id => { setupCardEffects(document.getElementById(id)); });
+    </script>
+
+</body>
+
+</html>

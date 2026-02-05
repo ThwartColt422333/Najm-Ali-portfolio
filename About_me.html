@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najm Ali | About Me</title>
+    <style>
+        :root {
+            --normal: white;
+            --darker: rgb(231, 231, 231);
+            --accent: #1a73e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--normal);
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            overflow-x: hidden;
+        }
+
+        nav {
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .NavContainer {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .Brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: default;
+            background: linear-gradient(90deg, var(--accent), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .Brand:hover {
+            transform: scale(1.1);
+        }
+
+         .LogoIcon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            animation: gradientRotate 6s ease infinite;
+        }
+
+        .LogoIcon:hover {
+            transform: scale(1.25) rotate(15deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 -3px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gradientRotate {
+            0% {
+                background: linear-gradient(135deg, #1a73e8, #00d4ff);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #00d4ff, #1a73e8);
+            }
+
+            100% {
+                background: linear-gradient(135deg, #1a73e8, #00d4ff);
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul li a button {
+            width: 100px;
+            height: 45px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .AboutBtn {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            background: var(--accent);
+            color: white;
+        }
+
+        .AboutBtn:hover {
+            background: #1565c0;
+        }
+
+        .MenuToggle {
+            width: 40px;
+            height: 30px;
+            background: none;
+            border: none;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .MenuToggle span {
+            height: 4px;
+            background: black;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        nav ul li a button:hover {
+            background-color: var(--darker);
+        }
+
+        @media (max-width: 690px) {
+            .MenuToggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                width: 220px;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+                transform: translateY(-20px);
+                opacity: 0;
+                pointer-events: none;
+                transition: 0.3s ease;
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            nav ul li a button {
+                width: 100%;
+                height: 40px;
+                border-radius: 20px;
+            }
+
+            .MenuToggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(7px, 7px);
+            }
+
+            .MenuToggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .MenuToggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        main {
+            width: 100vw;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 40px;
+            perspective: 1000px;
+        }
+
+        .Main_text {
+            width: 450px;
+        }
+
+        .A_Hi,
+        .A_Title,
+        .A_Highlight,
+        .A_Desc {
+            opacity: 0;
+            animation: eliteSlideIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            margin-top: 20px;
+        }
+
+        .A_Hi {
+            animation-delay: 0.2s;
+            font-size: 2.2rem;
+            color: #1f1f1f;
+        }
+
+        .A_Title {
+            animation-delay: 0.4s;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .A_Highlight {
+            animation-delay: 0.6s;
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #1a73e8, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .A_Desc {
+            animation-delay: 0.8s;
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            border-left: 3px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .SkillCard {
+            width: 300px;
+            padding: 30px;
+            box-shadow: 0px 0px 20px 2px black;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+            border-radius: 20px;
+            transform-style: preserve-3d;
+            transform: rotateY(-10deg) rotateX(-10deg);
+            transition: transform 0.1s ease-out;
+            text-align: center;
+        }
+
+        .SkillCard h3 {
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .SkillItem {
+            margin: 10px 0;
+            font-weight: bold;
+            color: #555;
+        }
+
+        @keyframes eliteSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-60px) skewX(-15deg);
+                filter: blur(12px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) skewX(0);
+                filter: blur(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .Main_text {
+                width: 100%;
+                order: 1;
+            }
+
+            .SkillCard {
+                order: 2;
+                margin-top: 50px;
+                transform: none !important;
+                width: 90vw;
+                cursor: pointer;
+            }
+
+            .A_Desc {
+                border-left: none;
+                border-top: 3px solid var(--accent);
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="NavContainer">
+            <div class="Brand">
+                <div class="LogoIcon">NA</div>
+                Najm Ali
+            </div>
+
+            <button class="MenuToggle" id="menuToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="navMenu">
+                <li><a href="Home_page.html"><button class="HomeBtn">Home</button></a></li>
+                <li><a href="About_me.html"><button class="AboutBtn">About me</button></a></li>
+                <li><a href="Project_page.html"><button class="ProjBtn">Projects</button></a></li>
+                <li><a href="Contact_page.html"><button class="ContBtn">Contact</button></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="Main_text">
+            <h2 class="A_Hi">Who am I?</h2>
+            <h1 class="A_Title">I am Najm Ali, a</h1>
+            <h1 class="A_Highlight">Web Developer</h1>
+            <p class="A_Desc">
+                I focus on creating good looking websites with clean code and modern aesthetics.
+                My goal is to provide digital experiences that are not only beautiful but also
+                perfectly functional on almost every device.
+            </p>
+        </div>
+
+        <div class="SkillCard" id="tiltCard">
+            <h3>My Skills</h3>
+            <div class="SkillItem">HTML / CSS</div>
+            <div class="SkillItem">JavaScript</div>
+            <div class="SkillItem">Responsive Websites</div>
+            <div class="SkillItem">C++ / C</div>
+            <div class="SkillItem">Word / Excel / Access</div>
+        </div>
+    </main>
+
+    <script>
+        const card = document.getElementById('tiltCard');
+        let angle = 0;
+        let isRotating = false;
+
+        card.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -15;
+                const rotateY = ((x - centerX) / centerX) * 15;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            }
+        });
+
+        card.addEventListener('mouseleave', () => {
+            if (window.innerWidth > 768) {
+                card.style.transform = 'rotateX(-10deg) rotateY(-10deg)';
+            }
+        });
+
+        card.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                isRotating = !isRotating;
+                if (isRotating) autoRotate();
+            }
+        });
+
+        function autoRotate() {
+            if (window.innerWidth <= 768 && isRotating) {
+                angle += 0.5;
+                const rotateX = Math.sin(angle * 0.05) * 15;
+                const rotateY = Math.cos(angle * 0.05) * 15;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                requestAnimationFrame(autoRotate);
+            } else if (!isRotating && window.innerWidth <= 768) {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            }
+        }
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+        menuToggle.addEventListener("click", () => {
+            menuToggle.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                menuToggle.classList.remove("active");
+                navMenu.classList.remove("active");
+            });
+        });
+    </script>
+</body>
+
+</html>

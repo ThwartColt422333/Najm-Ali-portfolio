@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thank You | Najm Ali</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --accent: #1a73e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url(cool-white-background-ingbh7qw7if21dkn.jpg);
+        }
+
+        @keyframes eliteIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .ThanksCard {
+            max-width: 500px;
+            width: 90%;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: eliteIn 1s ease forwards;
+        }
+
+        .CheckIcon {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 20px;
+        }
+
+        .CheckIcon path {
+            stroke: var(--accent);
+            stroke-width: 5;
+            fill: none;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: draw 1s ease forwards;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--accent), #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .countdown {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .BackBtn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .BackBtn:hover {
+            background: #1565c0;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ThanksCard">
+
+        <svg class="CheckIcon" viewBox="0 0 52 52">
+            <path d="M14 27 L22 35 L38 18" />
+        </svg>
+
+        <h1>Thank You!</h1>
+        <p>Your message has been sent successfully.
+            I’ll get back to you soon.</p>
+
+        <div class="countdown">
+            Redirecting to Home in <span id="timer">5</span> seconds...
+        </div>
+
+        <a href="Home_page.html" class="BackBtn">Go Now</a>
+
+    </div>
+
+    <script>
+        let time = 5;
+        const timer = document.getElementById("timer");
+
+        const countdown = setInterval(() => {
+            time--;
+            timer.textContent = time;
+
+            if (time === 0) {
+                clearInterval(countdown);
+                window.location.href = "Home_page.html";
+            }
+        }, 1000);
+    </script>
+
+</body>
+
+</html>
