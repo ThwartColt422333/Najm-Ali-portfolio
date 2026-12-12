@@ -1,1 +1,0 @@
-# Najm-Ali-portfolio
